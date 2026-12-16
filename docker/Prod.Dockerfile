@@ -9,8 +9,8 @@ COPY src src/
 COPY server server/
 COPY .babelrc ./
 
-# Curl config
-RUN curl -o .env.production https://${GIT_ACCESS_TOKEN_CURL_CONFIG}@raw.githubusercontent.com/KUclap/_ENV/main/env/kuclap-frontend/.env.production
+# Curl config. --fail stops the build instead of saving a "404: Not Found" body as the env file.
+RUN curl --fail --silent --show-error -o .env.production https://${GIT_ACCESS_TOKEN_CURL_CONFIG}@raw.githubusercontent.com/KUclap/_ENV/main/env/kuclap-frontend/.env.production
 
 RUN npm ci
 RUN npm run build:prod_prd
